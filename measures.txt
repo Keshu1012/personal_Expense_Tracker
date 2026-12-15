@@ -1,0 +1,9 @@
+Net spend = SUM(Expenses[Amount])
+
+Purchases = CALCULATE([Net spend], Expenses[Amount] > 0)
+
+Budget INR = SUM(Budgets[Budget])
+
+Remaining = [Budget INR] - [Net spend]
+
+Over months = COUNTROWS(FILTER(VALUES(Budgets[Month]), [Remaining] < 0)) + 0

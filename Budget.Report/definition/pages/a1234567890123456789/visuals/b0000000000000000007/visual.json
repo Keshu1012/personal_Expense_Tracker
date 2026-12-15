@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "b0000000000000000007",
+  "position": {
+    "x": 665,
+    "y": 145,
+    "z": 7000,
+    "width": 605,
+    "height": 320,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Budgets"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Budgets.Month",
+              "nativeQueryRef": "Month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Expenses"
+                    }
+                  },
+                  "Property": "Net spend"
+                }
+              },
+              "queryRef": "Expenses.Net spend",
+              "nativeQueryRef": "Net spend"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Expenses"
+                    }
+                  },
+                  "Property": "Budget INR"
+                }
+              },
+              "queryRef": "Expenses.Budget INR",
+              "nativeQueryRef": "Budget INR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
