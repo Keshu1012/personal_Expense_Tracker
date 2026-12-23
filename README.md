@@ -41,3 +41,11 @@ Import expenses.csv as Expenses and budgets.csv as Budgets. Keep Month in each t
 
 ## Submission checks
 See Findings.md. The Oracle scripts and Power BI source require testing in their desktop applications. The video demonstrates the HTML version. Include the saved PBIX and your GitHub URL in your final submission.
+
+## Live frontend + backend application
+
+Run `python server.py` with Python 3.10+ and open http://127.0.0.1:8000/live.html. No packages are required. The browser calls a local JSON API backed by SQLite. The database is seeded once from synthetic expenses.csv; additions and deletions persist across restarts. The original static dashboard and analytics remain available separately.
+
+Add whole-rupee expenses or negative refunds, filter by month or text, export the filtered ledger, and delete entries with confirmation. The server exposes only the live UI and API; database files cannot be downloaded. This is a local single-user demo, bound to loopback, without account authentication.
+
+API: GET /api/expenses, POST /api/expenses with day/item/category/amount JSON, DELETE /api/expenses/{id}. Delete tracker.sqlite3 while the server is stopped to restore the sample.
